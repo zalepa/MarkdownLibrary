@@ -12,9 +12,14 @@ import SwiftData
 struct MarkdownLibraryApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Book.self,
+            Folder.self,
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            cloudKitDatabase: .automatic
+        )
 
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
@@ -28,5 +33,8 @@ struct MarkdownLibraryApp: App {
             ContentView()
         }
         .modelContainer(sharedModelContainer)
+        .commands {
+            InspectorCommands()
+        }
     }
 }
